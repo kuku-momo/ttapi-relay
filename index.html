@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTapi 中转站 · OpenAI / Anthropic 兼容的 API 接入</title>
+<meta name="description" content="TTapi 是一个 OpenAI 与 Anthropic 双协议兼容的 API 中转服务：一个 base_url 接入 Claude Code、Codex、Cursor 等客户端，提示词原样透传，按量计费无最低消费。">
+<meta name="keywords" content="API中转站,中转站,OpenAI兼容,Anthropic兼容,Claude Code接入,Codex接入,base_url配置">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kuku-momo.github.io/ttapi-relay/">
+<style>
+body{font:16px/1.85 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#0b1220;color:#dbeafe;margin:0}
+.wrap{max-width:800px;margin:0 auto;padding:44px 22px 70px}
+h1{font-size:28px;line-height:1.4;margin:0 0 10px}
+.lead{color:#a9bad4;margin:0 0 26px}
+h2{font-size:19px;margin:30px 0 10px;padding-top:12px;border-top:1px solid #1c2740;color:#cfe0ff}
+p,li{color:#c2d0e6}ul{margin:10px 0 10px 22px}li{margin:6px 0}
+pre{background:#0f1a2c;border:1px solid #1c2740;border-radius:8px;padding:14px;overflow-x:auto}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#a5d6ff}
+pre code{color:#c9d7ee}
+a{color:#67a4ff}
+.cta{display:block;background:linear-gradient(135deg,#2f6bff,#6b46ff);color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px;font-weight:700;text-align:center;margin:24px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #1c2740;padding:8px 10px;font-size:14.5px;text-align:left}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid #1c2740;color:#6b7f9e;font-size:13px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TTapi 中转站","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://kuku-momo.github.io/ttapi-relay/","description":"OpenAI 与 Anthropic 双协议兼容的 API 中转服务","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"按量计费，无最低消费"},"provider":{"@type":"Organization","name":"TT助手","url":"https://tt2066.top/"}}</script>
+</head><body><div class="wrap">
+<h1>TTapi 中转站 · 一个 base_url 接通主流客户端</h1>
+<p class="lead">OpenAI 与 Anthropic 双协议兼容，提示词原样透传上游，按量计费，无最低消费。</p>
+
+<h2>它解决什么问题</h2>
+<ul>
+<li>没有海外信用卡，但需要调用 GPT / Claude / Gemini 等模型</li>
+<li>要在 Claude Code、Codex、Cursor、Cline 等多个客户端之间切换，不想维护多套账号</li>
+<li>用量波动大，希望用多少扣多少，而不是先买断额度</li>
+</ul>
+
+<h2>两条协议，一个域名</h2>
+<table>
+<tr><th>客户端类型</th><th>base_url 填什么</th></tr>
+<tr><td>OpenAI SDK / Cursor / Cline / Cherry Studio</td><td><code>https://ai.tt2066.top/v1</code></td></tr>
+<tr><td>Anthropic SDK / Claude Code</td><td><code>https://ai.tt2066.top</code>（不带 <code>/v1</code>）</td></tr>
+</table>
+<p>填错会出现 404，这是最常见的接入错误。</p>
+
+<h2>最快的验证方式</h2>
+<pre><code>curl -s https://ai.tt2066.top/v1/models \
+  -H "Authorization: Bearer 你的密钥" | head -c 200</code></pre>
+<p>返回 200 且能看到模型列表，说明地址和密钥都正确。</p>
+
+<h2>线路与计费</h2>
+<ul>
+<li>模型线路分为三档：满血、无审、专线，按用途选择</li>
+<li>按 token 计费，用多少扣多少，没有最低消费</li>
+<li>线路按平台分组，交互式会话与批量任务互不抢占额度</li>
+</ul>
+
+<h2>相关文档</h2>
+<ul>
+<li><a href="https://ai.tt2066.top/notes/">技术笔记</a>：base_url 配置、401/403/404/429 排错、流式输出、延迟测量</li>
+<li><a href="https://tt2066.top/notes/">官网笔记</a>：客户端配置教程（Cursor / Cline / Cherry Studio / 沉浸式翻译 / NextChat）</li>
+<li><a href="https://kuku-momo.github.io/ai-relay/">接入文档</a></li>
+</ul>
+
+<a class="cta" href="https://ai.tt2066.top/">打开中转站</a>
+
+<footer>TT助手 · <a href="https://tt2066.top/">tt2066.top</a> · <a href="https://ai.tt2066.top/">ai.tt2066.top</a></footer>
+</div></body></html>
